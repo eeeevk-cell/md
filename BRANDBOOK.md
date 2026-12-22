@@ -1,6 +1,6 @@
 # Префаб · Брендбук веб-приложений
 
-Версия 3.1 · Material Design 3 (Material You)
+Версия 3.2 · Material Design 3 (Material You)
 
 Основной гайдлайн — [Material Design 3](https://m3.material.io/). Для нового экрана выберите
 [компоненты Material](https://m3.material.io/components), задайте им роли темы из этого руководства
@@ -54,6 +54,21 @@
 | Выбранный раздел или строка | `#C9EDE1` | `#005343` | 7,20:1 |
 | Основная кнопка | `#006450` | `#FFFFFF` | 7,15:1 |
 
+### Тёмная тема
+
+Для страницы используйте тёмный графит с зелёным подтоном. Карточки и панели делайте
+немного светлее страницы, поля ввода и строки таблиц — темнее. Выбранный раздел
+выделяйте глубоким зелёным. Фирменную мяту оставляйте для основных кнопок, ссылок
+и индикатора фокуса.
+
+| Элемент | Фон | Текст или значок | Контраст |
+|---|---|---|---|
+| Страница | `#121A18` | `#E9F3EF` | 15,62:1 |
+| Поле, строка таблицы | `#0E1513` | `#E9F3EF` | 16,32:1 |
+| Карточка, боковое меню, панель фильтров, шапка таблицы | `#202D29` | `#B1C7BF` для подписей | 8,03:1 |
+| Выбранный раздел или строка | `#194E40` | `#D1F8E8` | 8,30:1 |
+| Основная кнопка | `#7BEEB5` | `#212322` | 11,10:1 |
+
 ### Базовые CSS-токены
 
 По умолчанию задайте корню страницы `data-theme="light"` или `data-theme="dark"`
@@ -93,19 +108,19 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --md-sys-color-surface: #212322;
-  --md-sys-color-surface-container-lowest: #212322;
-  --md-sys-color-on-surface: #FFFFFF;
-  --md-sys-color-surface-container: color-mix(in srgb, #212322 90%, #FFFFFF);
-  --md-sys-color-on-surface-variant: #D9D8D6;
-  --md-sys-color-outline: #98989A;
-  --md-sys-color-outline-variant: #54565A;
+  --md-sys-color-surface: #121A18;
+  --md-sys-color-surface-container-lowest: #0E1513;
+  --md-sys-color-on-surface: #E9F3EF;
+  --md-sys-color-surface-container: #202D29;
+  --md-sys-color-on-surface-variant: #B1C7BF;
+  --md-sys-color-outline: #90AAA0;
+  --md-sys-color-outline-variant: #40564E;
   --md-sys-color-primary: #7BEEB5;
   --md-sys-color-on-primary: #212322;
   --md-sys-color-primary-container: #006450;
   --md-sys-color-on-primary-container: #FFFFFF;
-  --md-sys-color-secondary-container: #54565A;
-  --md-sys-color-on-secondary-container: #FFFFFF;
+  --md-sys-color-secondary-container: #194E40;
+  --md-sys-color-on-secondary-container: #D1F8E8;
   --md-sys-color-error: #F9ECEB;
   --md-sys-color-on-error: #A62A22;
   --md-sys-color-error-container: #A62A22;
