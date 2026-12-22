@@ -1,6 +1,6 @@
 # Префаб · Брендбук веб-приложений
 
-Версия 3.0 · Material Design 3 (Material You)
+Версия 3.1 · Material Design 3 (Material You)
 
 Основной гайдлайн — [Material Design 3](https://m3.material.io/). Для нового экрана выберите
 [компоненты Material](https://m3.material.io/components), задайте им роли темы из этого руководства
@@ -40,6 +40,20 @@
 светлой или тёмной темы. Акцент остаётся фирменным независимо от обоев устройства.
 Явный выбор пользователя в приложении имеет приоритет над системным.
 
+### Светлая тема
+
+Для больших поверхностей используйте серые оттенки с лёгким зелёным подтоном.
+Белый оставляйте для карточек, полей и таблиц. Мятная заливка выделяет текущий
+раздел и выбранные строки. Для значков и основных действий сохраните фирменный зелёный.
+
+| Элемент | Фон | Текст или значок | Контраст |
+|---|---|---|---|
+| Страница | `#F3F7F6` | `#212322` | 14,64:1 |
+| Карточка, поле, строка таблицы | `#FFFFFF` | `#212322` | 15,81:1 |
+| Боковое меню, панель фильтров, шапка таблицы | `#E6EFEC` | `#49615A` для подписей | 5,71:1 |
+| Выбранный раздел или строка | `#C9EDE1` | `#005343` | 7,20:1 |
+| Основная кнопка | `#006450` | `#FFFFFF` | 7,15:1 |
+
 ### Базовые CSS-токены
 
 По умолчанию задайте корню страницы `data-theme="light"` или `data-theme="dark"`
@@ -48,18 +62,19 @@
 ```css
 :root {
   color-scheme: light;
-  --md-sys-color-surface: #FFFFFF;
+  --md-sys-color-surface: #F3F7F6;
   --md-sys-color-on-surface: #212322;
-  --md-sys-color-surface-container: #F5F5F4;
-  --md-sys-color-on-surface-variant: #54565A;
-  --md-sys-color-outline: #54565A;
-  --md-sys-color-outline-variant: #D9D8D6;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container: #E6EFEC;
+  --md-sys-color-on-surface-variant: #49615A;
+  --md-sys-color-outline: #687F78;
+  --md-sys-color-outline-variant: #C8D8D2;
   --md-sys-color-primary: #006450;
   --md-sys-color-on-primary: #FFFFFF;
   --md-sys-color-primary-container: #7BEEB5;
   --md-sys-color-on-primary-container: #212322;
-  --md-sys-color-secondary-container: #EAF5F1;
-  --md-sys-color-on-secondary-container: #006450;
+  --md-sys-color-secondary-container: #C9EDE1;
+  --md-sys-color-on-secondary-container: #005343;
   --md-sys-color-error: #A62A22;
   --md-sys-color-on-error: #FFFFFF;
   --md-sys-color-error-container: #F9ECEB;
@@ -79,6 +94,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --md-sys-color-surface: #212322;
+  --md-sys-color-surface-container-lowest: #212322;
   --md-sys-color-on-surface: #FFFFFF;
   --md-sys-color-surface-container: color-mix(in srgb, #212322 90%, #FFFFFF);
   --md-sys-color-on-surface-variant: #D9D8D6;
@@ -113,7 +129,9 @@ body {
 }
 ```
 
-Используйте `surface` для страницы, `surface-container` для панели инструментов или карточки.
+Используйте `surface` для страницы, `surface-container` для панелей и шапок таблиц,
+`surface-container-lowest` для полей ввода и строк таблиц. Для карточек на фоне страницы
+берите `surface-container-lowest` в светлой теме и `surface-container` в тёмной.
 Граница поля ввода берёт `outline`, декоративный разделитель — `outline-variant`.
 Серый `#98989A` слишком светлый для подписи на белом фоне. Для подсказок берите
 `on-surface-variant`. На цветной поверхности проверяйте фокус отдельно и при необходимости
